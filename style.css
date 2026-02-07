@@ -1,75 +1,32 @@
-:root { --purple: #630665; --teal: #008080; }
-body { font-family: 'Arial', sans-serif; margin: 0; scroll-behavior: smooth; padding-top: 100px; overflow-x: hidden; }
+:root { --purple: #630665; --teal: #008080; --3d: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.15); }
+body { font-family: 'Arial', sans-serif; margin: 0; scroll-behavior: smooth; padding-top: 80px; overflow-x: hidden; background: #fff; }
 
-/* Navigation */
-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; background: white; position: fixed; top: 0; width: 100%; z-index: 2000; height: 70px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.nav-left { display: flex; align-items: center; }
-.menu-dots { font-size: 32px; cursor: pointer; color: var(--purple); margin-right: 15px; }
-.site-logo { height: 45px; }
+/* Nav & Hero */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; background: white; position: fixed; top: 0; width: 100%; z-index: 2000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.menu-dots { font-size: 30px; cursor: pointer; color: var(--purple); }
+.site-logo { height: 40px; }
+.hero-section { padding: 60px 5%; display: flex; justify-content: center; }
+.hero-box { background: linear-gradient(135deg, #630665 0%, #8a2a8c 100%); padding: 50px; border-radius: 30px; text-align: center; color: white; width: 90%; max-width: 800px; box-shadow: var(--3d); }
+.hero-explore-btn { background: var(--teal); color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 20px; box-shadow: 0 4px #005a5a; }
 
-/* Hero Box with Purple Gradient */
-.hero-section { padding: 60px 5%; display: flex; justify-content: center; align-items: center; }
-.hero-box { background: linear-gradient(135deg, #630665 0%, #8a2a8c 100%); padding: 50px; border-radius: 30px; text-align: center; color: white; width: 90%; max-width: 800px; }
-.hero-explore-btn { background-color: var(--teal); color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+/* 3D Boxes & Teal Button */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; padding: 20px; }
+.course-box { background: white; padding: 25px; border-radius: 20px; text-align: center; box-shadow: var(--3d); }
+.enroll-btn-teal { background: var(--teal) !important; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold; }
 
-/* Course Box & Teal Enroll Button */
-.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px; }
-.course-box { background: white; padding: 25px; border: 2px solid var(--purple); border-radius: 20px; text-align: center; }
-.enroll-btn-teal { background-color: var(--teal) !important; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+/* Instructor Dot Slider */
+.instructor-manual-wrapper { width: 100%; overflow-x: auto; white-space: nowrap; padding: 20px 0; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.instructor-row { display: flex; gap: 20px; padding: 0 5%; }
+.worker-card { width: 240px; flex-shrink: 0; border-radius: 20px; padding: 15px; text-align: center; scroll-snap-align: center; box-shadow: var(--3d); display: inline-block; vertical-align: top; white-space: normal; }
+.worker-img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--teal); margin-bottom: 10px; }
+.dot-container { text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 8px; }
+.dot { height: 10px; width: 10px; background: #ccc; border-radius: 50%; transition: 0.3s; }
+.dot.active { background: var(--purple); width: 22px; border-radius: 10px; }
 
-:root { --purple: #630665; --teal: #008080; --3d-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23); }
+/* Video Steps with 3D Border */
+.video-step-item { background: white; padding: 25px; margin-bottom: 40px; border-radius: 20px; box-shadow: var(--3d); text-align: left; }
+.video-frame { width: 100%; height: 380px; border: 10px solid #1a1a1a; border-radius: 12px; box-shadow: inset 0 0 10px #000; }
 
-/* 3D Effect for Cards */
-.course-box, .worker-card, .hero-box, .admin-box {
-    box-shadow: var(--3d-shadow);
-    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
-    border: none !important;
-    background: #ffffff;
-}
-
-.course-box:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
-}
-
-/* Video Class Arrangement */
-.video-step-item {
-    background: #fff;
-    padding: 20px;
-    margin-bottom: 40px; /* Space between classes */
-    border-radius: 20px;
-    box-shadow: var(--3d-shadow);
-    text-align: center;
-}
-
-.video-step-item h4 {
-    color: var(--purple);
-    font-size: 20px;
-    margin-bottom: 15px;
-    border-left: 5px solid var(--teal);
-    padding-left: 10px;
-    text-align: left;
-}
-
-/* 3D Border for Videos */
-.video-frame {
-    width: 100%;
-    height: 350px;
-    border-radius: 15px;
-    border: 8px solid #222; /* Professional Frame */
-    box-shadow: inset 0 0 10px #000;
-}
-
-/* Buttons */
-.enroll-btn-teal, .hero-explore-btn {
-    background: var(--teal);
-    color: white;
-    border: none;
-    box-shadow: 0 4px #005a5a;
-    transition: 0.2s;
-}
-
-.enroll-btn-teal:active {
-    box-shadow: 0 0 #005a5a;
-    transform: translateY(4px);
-}
+/* Footer */
+footer { background: #333; color: white; padding: 40px 10%; text-align: center; }
+.social-icon { width: 30px; margin: 0 10px; }
