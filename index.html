@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillBee | Admin Control Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f0f2f5; padding-top: 20px; }
+        .admin-page-container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="admin-page-container">
+        <h2 style="color:var(--purple); text-align:center;">SkillBee Admin Dashboard</h2>
+        <div class="admin-flex-container">
+            <div class="admin-col">
+                <h4>1. Upload Class (Embed Link Only)</h4>
+                <select id="contentCourse">
+                    <option value="Resin Art">Resin Art</option>
+                    <option value="AI For Teachers">AI For Teachers</option>
+                    <option value="Advanced Graphic Design">Advanced Graphic Design</option>
+                </select>
+                <input type="text" id="classTopic" placeholder="Class Title">
+                <input type="text" id="youtubeLink" placeholder="Paste Embed URL Here">
+                <button onclick="addCourseClass()">Save Class</button>
+                <div class="admin-table-container">
+                    <table>
+                        <thead><tr><th>Course</th><th>Title</th><th>Action</th></tr></thead>
+                        <tbody id="videoTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="admin-col">
+                <h4>2. Student Registration</h4>
+                <input type="text" id="stdUser" placeholder="Username">
+                <input type="password" id="stdPass" placeholder="Password">
+                <select id="stdCourse">
+                    <option value="Resin Art">Resin Art</option>
+                    <option value="AI For Teachers">AI For Teachers</option>
+                </select>
+                <button onclick="addStudentAccess()">Create Student</button>
+                <div class="admin-table-container">
+                    <table>
+                        <thead><tr><th>User</th><th>Course</th><th>Action</th></tr></thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <button onclick="location.href='index.html'" style="margin-top:20px; background:#555;">Back to Website</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
